@@ -1,0 +1,8 @@
+/Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI.Tests/bin/Debug/net8.0/CoverletSourceRootsMapping
+/Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI.Tests/obj/Debug/net8.0/LocationVoituresAPI.Tests.csproj.AssemblyReference.cache
+/Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI.Tests/obj/Debug/net8.0/MvcTestingAppManifest.json
+/Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI.Tests/obj/Debug/net8.0/LocationVoituresAPI.Tests.GeneratedMSBuildEditorConfig.editorconfig
+/Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI.Tests/obj/Debug/net8.0/LocationVoituresAPI.Tests.AssemblyInfoInputs.cache
+/Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI.Tests/obj/Debug/net8.0/LocationVoituresAPI.Tests.AssemblyInfo.cs
+/Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI.Tests/obj/Debug/net8.0/LocationVoituresAPI.Tests.csproj.CoreCompileInputs.cache
+/Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI.Tests/obj/Debug/net8.0/LocationVoituresAPI.Tests.sourcelink.json

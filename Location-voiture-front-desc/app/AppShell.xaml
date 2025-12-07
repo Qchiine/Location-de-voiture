@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="LocationVoitureFrontMaui.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    FlyoutBackgroundColor="#2C3E50">
+
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="#3498DB" HeightRequest="150" Padding="20">
+            <VerticalStackLayout VerticalOptions="Center">
+                <Label Text="🚗" FontSize="48" HorizontalTextAlignment="Center" TextColor="White"/>
+                <Label x:Name="UserNameLabel" 
+                       Text="Location de Voitures" 
+                       FontSize="18" 
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center" 
+                       TextColor="White"/>
+                <Label x:Name="UserRoleLabel" 
+                       Text="Espace Admin" 
+                       FontSize="14"
+                       HorizontalTextAlignment="Center" 
+                       TextColor="#ECF0F1"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Déconnexion -->
+    <MenuItem Text="Déconnexion" Clicked="OnLogoutClicked">
+        <MenuItem.IconImageSource>
+            <FontImageSource Glyph="🚪" FontFamily="Arial" Color="White"/>
+        </MenuItem.IconImageSource>
+    </MenuItem>
+
+</Shell>

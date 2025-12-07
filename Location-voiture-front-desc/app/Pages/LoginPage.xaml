@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LocationVoitureFrontMaui.Pages.LoginPage"
+             Title="Connexion"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F5F5F5">
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+            
+            <!-- Logo/Header -->
+            <VerticalStackLayout Spacing="10" Margin="0,0,0,40">
+                <Label Text="🚗" 
+                       FontSize="64" 
+                       HorizontalTextAlignment="Center"/>
+                <Label Text="Location de Voitures" 
+                       FontSize="28" 
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center"
+                       TextColor="#2C3E50"/>
+                <Label Text="Espace Administrateur / Employé" 
+                       FontSize="16"
+                       HorizontalTextAlignment="Center"
+                       TextColor="#7F8C8D"/>
+            </VerticalStackLayout>
+
+            <!-- Formulaire de connexion -->
+            <Frame BorderColor="#E0E0E0" 
+                   BackgroundColor="White" 
+                   CornerRadius="10" 
+                   Padding="20"
+                   HasShadow="True">
+                
+                <VerticalStackLayout Spacing="15">
+                    
+                    <!-- Email -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Email" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50"/>
+                        <Entry x:Name="EmailEntry"
+                               Placeholder="votre.email@exemple.com"
+                               Keyboard="Email"
+                               BackgroundColor="#F8F9FA"
+                               TextColor="#2C3E50"/>
+                    </VerticalStackLayout>
+
+                    <!-- Mot de passe -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Mot de passe" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50"/>
+                        <Entry x:Name="PasswordEntry"
+                               Placeholder="••••••••"
+                               IsPassword="True"
+                               BackgroundColor="#F8F9FA"
+                               TextColor="#2C3E50"/>
+                    </VerticalStackLayout>
+
+                    <!-- Message d'erreur -->
+                    <Label x:Name="ErrorLabel"
+                           TextColor="Red"
+                           FontSize="14"
+                           IsVisible="False"
+                           HorizontalTextAlignment="Center"/>
+
+                    <!-- Bouton de connexion -->
+                    <Button x:Name="LoginButton"
+                            Text="Se connecter"
+                            BackgroundColor="#3498DB"
+                            TextColor="White"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            CornerRadius="8"
+                            HeightRequest="50"
+                            Margin="0,10,0,0"
+                            Clicked="OnLoginClicked"/>
+
+                    <!-- Indicateur de chargement -->
+                    <ActivityIndicator x:Name="LoadingIndicator"
+                                     IsRunning="False"
+                                     IsVisible="False"
+                                     Color="#3498DB"
+                                     HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+    
+</ContentPage>

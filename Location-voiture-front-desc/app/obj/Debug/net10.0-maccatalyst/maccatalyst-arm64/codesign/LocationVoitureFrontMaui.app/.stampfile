@@ -1,0 +1,1 @@
+-v --force --timestamp=none --sign - --entitlements /Users/m3/Documents/Projects/c#.net/Location-voiture-front-desc/app/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/Entitlements.xcent /Users/m3/Documents/Projects/c#.net/Location-voiture-front-desc/app/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/LocationVoitureFrontMaui.app
