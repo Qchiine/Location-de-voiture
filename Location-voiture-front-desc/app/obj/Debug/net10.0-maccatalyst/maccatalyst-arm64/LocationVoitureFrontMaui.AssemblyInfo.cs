@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LocationVoitureFrontMaui")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+70e4f512ce4c8f71433f07cb87b8a45ace81da64")]
 [assembly: System.Reflection.AssemblyProductAttribute("LocationVoitureFrontMaui")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LocationVoitureFrontMaui")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

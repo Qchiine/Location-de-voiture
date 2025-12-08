@@ -1,4 +1,6 @@
-﻿using System;
+﻿//
+// This file is being removed as part of the migration cleanup.
+using System;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 

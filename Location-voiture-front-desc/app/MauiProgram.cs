@@ -28,11 +28,13 @@ public static class MauiProgram
         // Services
         builder.Services.AddSingleton<AuthService>();
         builder.Services.AddSingleton<ApiService>();
+        builder.Services.AddSingleton<VehiculeService>();
 
         // Pages
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<MainPage>();
         builder.Services.AddTransient<VehiculesPage>();
+        builder.Services.AddTransient<VehiculeEditPage>();
         builder.Services.AddTransient<LocationsPage>();
         builder.Services.AddTransient<EntretiensPage>();
         builder.Services.AddTransient<PaiementsPage>();
@@ -49,3 +51,4 @@ public static class MauiProgram
         return builder.Build();
     }
 }
+

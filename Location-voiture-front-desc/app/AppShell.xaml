@@ -3,6 +3,8 @@
     x:Class="LocationVoitureFrontMaui.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:LocationVoitureFrontMaui.Pages"
+    xmlns:views="clr-namespace:LocationVoitureFrontMaui"
     FlyoutBackgroundColor="#2C3E50">
 
     <Shell.FlyoutHeader>
@@ -23,6 +25,14 @@
             </VerticalStackLayout>
         </Grid>
     </Shell.FlyoutHeader>
+
+    <!-- Routes -->
+    <TabBar>
+        <ShellContent Title="Accueil" Route="main" ContentTemplate="{DataTemplate views:MainPage}" />
+        <ShellContent Title="Véhicules" Route="vehicules" ContentTemplate="{DataTemplate local:VehiculesPage}" />
+        <ShellContent Title="Locations" Route="locations" ContentTemplate="{DataTemplate local:LocationsPage}" />
+        <ShellContent Title="Clients" Route="clients" ContentTemplate="{DataTemplate local:ClientsPage}" />
+    </TabBar>
 
     <!-- Déconnexion -->
     <MenuItem Text="Déconnexion" Clicked="OnLogoutClicked">

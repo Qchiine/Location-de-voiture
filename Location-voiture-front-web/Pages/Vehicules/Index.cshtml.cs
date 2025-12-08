@@ -57,8 +57,9 @@ public class IndexModel : PageModel
             Vehicules = response.Data;
             
             // Extraire les marques uniques pour le filtrage
-            Marques = Vehicules
-                .Select(v => v.Marque)
+            Marques = (Vehicules ?? Enumerable.Empty<VehiculeDTO>())
+                .Select(v => v.Marque ?? string.Empty)
+                .Where(m => !string.IsNullOrWhiteSpace(m))
                 .Distinct()
                 .OrderBy(m => m)
                 .ToList();
@@ -82,9 +83,9 @@ public class IndexModel : PageModel
         {
             var searchLower = SearchQuery.ToLower();
             VehiculesFiltered = VehiculesFiltered.Where(v =>
-                v.Marque.ToLower().Contains(searchLower) ||
-                v.Modele.ToLower().Contains(searchLower) ||
-                v.Immatriculation.ToLower().Contains(searchLower) ||
+                (v.Marque?.ToLower().Contains(searchLower) ?? false) ||
+                (v.Modele?.ToLower().Contains(searchLower) ?? false) ||
+                (v.Immatriculation?.ToLower().Contains(searchLower) ?? false) ||
                 (v.Couleur?.ToLower().Contains(searchLower) ?? false)
             ).ToList();
         }

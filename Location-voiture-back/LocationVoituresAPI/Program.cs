@@ -6,6 +6,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using LocationVoituresAPI.Data;
 using LocationVoituresAPI.Services;
+using Pomelo.EntityFrameworkCore.MySql.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
 

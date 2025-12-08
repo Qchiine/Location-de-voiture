@@ -209,7 +209,7 @@
                                 </div>
                                 <div class="info-content">
                                     <div class="info-label">Véhicule</div>
-                                    <p class="info-value">@Model.Location.Vehicule?.Marque @Model.Location.Vehicule?.Modele</p>
+                                    <p class="info-value">@(Model.Location?.Vehicule?.Marque) @(Model.Location?.Vehicule?.Modele)</p>
                                 </div>
                             </div>
                             <div class="info-row">
@@ -218,7 +218,7 @@
                                 </div>
                                 <div class="info-content">
                                     <div class="info-label">Immatriculation</div>
-                                    <p class="info-value">@Model.Location.Vehicule?.Immatriculation</p>
+                                    <p class="info-value">@Model.Location?.Vehicule?.Immatriculation</p>
                                 </div>
                             </div>
                             <div class="info-row">
@@ -228,8 +228,8 @@
                                 <div class="info-content">
                                     <div class="info-label">Statut</div>
                                     <p class="info-value">
-                                        <span class="status-badge status-@Model.Location.Statut.ToString().ToLower().Replace("_", "-")">
-                                            @Model.Location.Statut
+                                        <span class="status-badge status-@(Model.Location?.Statut?.ToString()?.ToLower().Replace("_", "-") ?? "inconnu")">
+                                            @(Model.Location?.Statut ?? "Inconnu")
                                         </span>
                                     </p>
                                 </div>
@@ -245,7 +245,7 @@
                                 </div>
                                 <div class="info-content">
                                     <div class="info-label">Date de début</div>
-                                    <p class="info-value">@Model.Location.DateDebut.ToString("dd/MM/yyyy HH:mm")</p>
+                                    <p class="info-value">@(Model.Location?.DateDebut.ToString("dd/MM/yyyy HH:mm") ?? "")</p>
                                 </div>
                             </div>
                             <div class="info-row">
@@ -254,7 +254,7 @@
                                 </div>
                                 <div class="info-content">
                                     <div class="info-label">Date de fin</div>
-                                    <p class="info-value">@Model.Location.DateFin.ToString("dd/MM/yyyy HH:mm")</p>
+                                    <p class="info-value">@(Model.Location?.DateFin.ToString("dd/MM/yyyy HH:mm") ?? "")</p>
                                 </div>
                             </div>
                             <div class="info-row">
@@ -263,7 +263,7 @@
                                 </div>
                                 <div class="info-content">
                                     <div class="info-label">Durée totale</div>
-                                    <p class="info-value">@Model.Location.DureeJours jour(s)</p>
+                                    <p class="info-value">@(Model.Location?.DureeJours ?? 0) jour(s)</p>
                                 </div>
                             </div>
                         </div>
@@ -277,13 +277,13 @@
                                 </div>
                                 <div class="info-content">
                                     <div class="info-label">Montant total</div>
-                                    <p class="price-highlight">@Model.Location.MontantTotal.ToString("C")</p>
+                                    <p class="price-highlight">@(Model.Location?.MontantTotal.ToString("C") ?? "")</p>
                                 </div>
                             </div>
                         </div>
 
                         <!-- QR Code -->
-                        @if (!string.IsNullOrEmpty(Model.Location.QRCode))
+                        @if (!string.IsNullOrEmpty(Model.Location?.QRCode))
                         {
                             <div class="qr-section">
                                 <h5 class="mb-3"><i class="fas fa-qrcode"></i> Code QR de la location</h5>
@@ -291,7 +291,7 @@
                             </div>
                             <script>
                                 // Construire le data:image avec le base64 reçu du backend
-                                var qrCodeBase64 = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Location.QRCode));
+                                var qrCodeBase64 = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Location?.QRCode));
                                 var qrCodeDataUrl = "data:image/png;base64," + qrCodeBase64;
                                 document.getElementById('qrCodeImg').src = qrCodeDataUrl;
                                 console.log("QR Code loaded, length:", qrCodeBase64.length);
@@ -306,10 +306,10 @@
                         }
 
                         <!-- Facture -->
-                        @if (!string.IsNullOrEmpty(Model.Location.FactureUrl))
+                        @if (!string.IsNullOrEmpty(Model.Location?.FactureUrl))
                         {
                             <div class="text-center mt-4">
-                                <a href="@Model.Location.FactureUrl" target="_blank" class="btn btn-success btn-lg">
+                                <a href="@Model.Location?.FactureUrl" target="_blank" class="btn btn-success btn-lg">
                                     <i class="fas fa-file-pdf"></i> Télécharger la facture
                                 </a>
                             </div>

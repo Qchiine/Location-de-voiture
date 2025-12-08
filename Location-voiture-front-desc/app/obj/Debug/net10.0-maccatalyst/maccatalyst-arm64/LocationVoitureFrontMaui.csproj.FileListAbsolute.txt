@@ -289,6 +289,7 @@
 /Users/m3/Documents/Projects/c#.net/Location-voiture-front-desc/app/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/LocationVoitureFrontMaui.pdb
 /Users/m3/Documents/Projects/c#.net/Location-voiture-front-desc/app/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/LocationVoitureFrontMaui.genruntimeconfig.cache
 /Users/m3/Documents/Projects/c#.net/Location-voiture-front-desc/app/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/ref/LocationVoitureFrontMaui.dll
+/Users/m3/Documents/Projects/c#.net/Location-voiture-front-desc/app/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/LocationVoitureFrontMaui.sourcelink.json
 /Users/m3/Documents/Projects/c#.net/Location-voiture-front-desc/app/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/resourcestamps/Microsoft.Extensions.Configuration.Abstractions.stamp
 /Users/m3/Documents/Projects/c#.net/Location-voiture-front-desc/app/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/resourcestamps/Microsoft.Extensions.Configuration.stamp
 /Users/m3/Documents/Projects/c#.net/Location-voiture-front-desc/app/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/resourcestamps/Microsoft.Extensions.DependencyInjection.Abstractions.stamp

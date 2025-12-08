@@ -40,9 +40,7 @@
 /Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI/bin/Debug/net8.0/Microsoft.Win32.SystemEvents.dll
 /Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI/bin/Debug/net8.0/MimeKit.dll
 /Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI/bin/Debug/net8.0/Mono.TextTemplating.dll
-/Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI/bin/Debug/net8.0/MySqlConnector.dll
 /Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI/bin/Debug/net8.0/Newtonsoft.Json.dll
-/Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI/bin/Debug/net8.0/Pomelo.EntityFrameworkCore.MySql.dll
 /Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI/bin/Debug/net8.0/QRCoder.dll
 /Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI/bin/Debug/net8.0/SkiaSharp.dll
 /Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI/bin/Debug/net8.0/Swashbuckle.AspNetCore.Swagger.dll
@@ -140,3 +138,5 @@
 /Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI/obj/Debug/net8.0/staticwebassets.build.json.cache
 /Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI/obj/Debug/net8.0/staticwebassets.build.endpoints.json
 /Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI/obj/Debug/net8.0/swae.build.ex.cache
+/Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI/bin/Debug/net8.0/MySqlConnector.dll
+/Users/m3/Documents/Projects/c#.net/Location-voiture-back/LocationVoituresAPI/bin/Debug/net8.0/Pomelo.EntityFrameworkCore.MySql.dll

@@ -74,4 +74,19 @@ public class ApiService
             return false;
         }
     }
+
+    public async Task<T> PostMultipartAsync<T>(string endpoint, MultipartFormDataContent content)
+    {
+        try
+        {
+            var response = await _httpClient.PostAsync(endpoint, content);
+            response.EnsureSuccessStatusCode();
+            return await response.Content.ReadFromJsonAsync<T>(_jsonOptions);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Erreur POST multipart {endpoint}: {ex.Message}");
+            return default;
+        }
+    }
 }

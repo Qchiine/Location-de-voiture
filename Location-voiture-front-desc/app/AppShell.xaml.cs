@@ -14,6 +14,9 @@ public partial class AppShell : Shell
         InitializeComponent();
         _authService = authService;
         _serviceProvider = serviceProvider;
+
+        // Register navigation routes
+        Routing.RegisterRoute("vehicule-edit", typeof(VehiculeEditPage));
         
         try
         {

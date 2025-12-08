@@ -125,7 +125,8 @@
 </div>
 
 @functions {
-    public UtilisateurDTO? User { get; set; }
+    // Shadow RazorPageBase.User intentionally to carry typed user info
+    public new UtilisateurDTO? User { get; set; }
     public List<VehiculeDTO>? Vehicules { get; set; }
     public List<LocationDTO>? Locations { get; set; }
 
