@@ -1,21 +1,26 @@
 {
   "version": 2,
-  "dgSpecHash": "8WURXYqgRtY=",
+  "dgSpecHash": "EZIO+AkRNnA=",
   "success": true,
-  "projectFilePath": "/Users/m3/Documents/Projects/c#.net/Location-voiture-front-web/Location-voiture-front-web.csproj",
+  "projectFilePath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj",
   "expectedPackageFiles": [
-    "/Users/m3/.nuget/packages/automapper/12.0.1/automapper.12.0.1.nupkg.sha512",
-    "/Users/m3/.nuget/packages/automapper.extensions.microsoft.dependencyinjection/12.0.1/automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",
-    "/Users/m3/.nuget/packages/httpclientfactory/1.0.0/httpclientfactory.1.0.0.nupkg.sha512",
-    "/Users/m3/.nuget/packages/microsoft.csharp/4.7.0/microsoft.csharp.4.7.0.nupkg.sha512",
-    "/Users/m3/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/6.0.0/microsoft.extensions.dependencyinjection.abstractions.6.0.0.nupkg.sha512",
-    "/Users/m3/.nuget/packages/microsoft.extensions.options/6.0.0/microsoft.extensions.options.6.0.0.nupkg.sha512",
-    "/Users/m3/.nuget/packages/microsoft.extensions.primitives/6.0.0/microsoft.extensions.primitives.6.0.0.nupkg.sha512",
-    "/Users/m3/.nuget/packages/system.runtime.compilerservices.unsafe/6.0.0/system.runtime.compilerservices.unsafe.6.0.0.nupkg.sha512",
-    "/Users/m3/.nuget/packages/system.text.json/8.0.5/system.text.json.8.0.5.nupkg.sha512",
-    "/Users/m3/.nuget/packages/microsoft.netcore.app.ref/8.0.22/microsoft.netcore.app.ref.8.0.22.nupkg.sha512",
-    "/Users/m3/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.22/microsoft.aspnetcore.app.ref.8.0.22.nupkg.sha512",
-    "/Users/m3/.nuget/packages/microsoft.netcore.app.host.osx-arm64/8.0.22/microsoft.netcore.app.host.osx-arm64.8.0.22.nupkg.sha512"
+    "/Users/elkarmiamine/.nuget/packages/automapper/12.0.1/automapper.12.0.1.nupkg.sha512",
+    "/Users/elkarmiamine/.nuget/packages/automapper.extensions.microsoft.dependencyinjection/12.0.1/automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",
+    "/Users/elkarmiamine/.nuget/packages/httpclientfactory/1.0.0/httpclientfactory.1.0.0.nupkg.sha512",
+    "/Users/elkarmiamine/.nuget/packages/system.text.json/9.0.0/system.text.json.9.0.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1510",
+      "level": "Warning",
+      "message": "PackageReference System.Text.Json will not be pruned. Consider removing this package from your dependencies, as it is likely unnecessary.",
+      "projectPath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj",
+      "warningLevel": 1,
+      "filePath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj",
+      "libraryId": "System.Text.Json",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LocationVoituresAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+70e4f512ce4c8f71433f07cb87b8a45ace81da64")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+76c9665ab882ad1f2027ffb7d17d78206a70b724")]
 [assembly: System.Reflection.AssemblyProductAttribute("LocationVoituresAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LocationVoituresAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

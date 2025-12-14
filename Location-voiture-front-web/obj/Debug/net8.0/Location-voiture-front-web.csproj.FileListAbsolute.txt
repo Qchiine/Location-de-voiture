@@ -37,3 +37,42 @@
 /Users/m3/Documents/Projects/c#.net/Location-voiture-front-web/obj/Debug/net8.0/staticwebassets.build.json.cache
 /Users/m3/Documents/Projects/c#.net/Location-voiture-front-web/obj/Debug/net8.0/staticwebassets.build.endpoints.json
 /Users/m3/Documents/Projects/c#.net/Location-voiture-front-web/obj/Debug/net8.0/swae.build.ex.cache
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/bin/Debug/net8.0/appsettings.Development.json
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/bin/Debug/net8.0/appsettings.json
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/bin/Debug/net8.0/Location-voiture-front-web.staticwebassets.runtime.json
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/bin/Debug/net8.0/Location-voiture-front-web.staticwebassets.endpoints.json
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/bin/Debug/net8.0/Location-voiture-front-web
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/bin/Debug/net8.0/Location-voiture-front-web.deps.json
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/bin/Debug/net8.0/Location-voiture-front-web.runtimeconfig.json
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/bin/Debug/net8.0/Location-voiture-front-web.dll
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/bin/Debug/net8.0/Location-voiture-front-web.pdb
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/bin/Debug/net8.0/AutoMapper.dll
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/bin/Debug/net8.0/AutoMapper.Extensions.Microsoft.DependencyInjection.dll
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/bin/Debug/net8.0/HttpClientFactory.dll
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/Location-voiture-front-web.csproj.AssemblyReference.cache
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/rpswa.dswa.cache.json
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/Location-voiture-front-web.GeneratedMSBuildEditorConfig.editorconfig
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/Location-voiture-front-web.AssemblyInfoInputs.cache
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/Location-voiture-front-web.AssemblyInfo.cs
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/Location-voiture-front-web.csproj.CoreCompileInputs.cache
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/Location-voiture-front-web.MvcApplicationPartsAssemblyInfo.cache
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/Location-voiture-front-web.RazorAssemblyInfo.cache
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/Location-voiture-front-web.RazorAssemblyInfo.cs
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/Location-voiture-front-web.sourcelink.json
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/rjimswa.dswa.cache.json
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/rjsmrazor.dswa.cache.json
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/rjsmcshtml.dswa.cache.json
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/scopedcss/Pages/Shared/_Layout.cshtml.rz.scp.css
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/scopedcss/bundle/Location-voiture-front-web.styles.css
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/scopedcss/projectbundle/Location-voiture-front-web.bundle.scp.css
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/staticwebassets.build.json
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/staticwebassets.build.json.cache
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/staticwebassets.development.json
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/staticwebassets.build.endpoints.json
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/swae.build.ex.cache
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/Location.17CD8CE2.Up2Date
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/Location-voiture-front-web.dll
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/refint/Location-voiture-front-web.dll
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/Location-voiture-front-web.pdb
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/Location-voiture-front-web.genruntimeconfig.cache
+/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/Debug/net8.0/ref/Location-voiture-front-web.dll
