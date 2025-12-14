@@ -1,6 +1,7 @@
 @page
 @model CreateModel
 @using Location_voiture_front_web.Models
+@using System.Globalization
 
 @{
     ViewData["Title"] = "Nouvelle Location";
@@ -41,7 +42,9 @@
                                         <option value="">-- Choisir un véhicule --</option>
                                         @foreach (var vehicule in Model.Vehicules)
                                         {
-                                            <option value="@vehicule.Id" selected="@(Model.VehiculeId == vehicule.Id ? "selected" : "")">
+                                            <option value="@vehicule.Id"
+                                                data-prix="@vehicule.PrixJournalier.ToString(CultureInfo.InvariantCulture)"
+                                                selected="@(Model.VehiculeId == vehicule.Id ? "selected" : "")">
                                                 @vehicule.Marque @vehicule.Modele - @vehicule.PrixJournalier.ToString("C")/jour
                                             </option>
                                         }
@@ -161,11 +164,23 @@
 
 @section Scripts {
     <script>
-        const prixJournalier = @(Model.VehiculeSelected?.PrixJournalier ?? 0);
+        // Prix du véhicule sélectionné (utiliser invariant culture pour éviter les virgules en JS)
+        let prixJournalier = parseFloat(
+            @(Model.VehiculeSelected?.PrixJournalier.ToString(CultureInfo.InvariantCulture) ?? "0")
+        ) || 0;
 
         function calculateDuration() {
-            const dateDebut = new Date(document.getElementById('DateDebut').value);
-            const dateFin = new Date(document.getElementById('DateFin').value);
+            const dateDebutValue = document.getElementById('DateDebut').value;
+            const dateFinValue = document.getElementById('DateFin').value;
+
+            if (!dateDebutValue || !dateFinValue) {
+                document.getElementById('duration').textContent = '--';
+                document.getElementById('estimatedPrice').textContent = '--';
+                return;
+            }
+
+            const dateDebut = new Date(dateDebutValue);
+            const dateFin = new Date(dateFinValue);
 
             if (dateDebut && dateFin && dateFin > dateDebut) {
                 const durationMs = dateFin - dateDebut;
@@ -186,7 +201,14 @@
         }
 
         function updateVehiculeInfo() {
-            const vehiculeId = document.getElementById('VehiculeId').value;
+            const select = document.getElementById('VehiculeId');
+            const vehiculeId = select.value;
+            const selectedOption = select.options[select.selectedIndex];
+
+            // Mettre à jour le prix selon le véhicule choisi
+            prixJournalier = parseFloat(selectedOption?.dataset.prix ?? '0') || 0;
+            calculateDuration();
+
             if (vehiculeId) {
                 window.location.href = `/Locations/Create?vehiculeId=${vehiculeId}`;
             }

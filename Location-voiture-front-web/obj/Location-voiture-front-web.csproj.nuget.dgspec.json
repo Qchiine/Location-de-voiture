@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj": {}
+    "/Volumes/Mon Disque Externe/Amine/Project/DotNet/DotNetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj": {}
   },
   "projects": {
-    "/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj": {
+    "/Volumes/Mon Disque Externe/Amine/Project/DotNet/DotNetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj",
+        "projectUniqueName": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/DotNetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj",
         "projectName": "Location-voiture-front-web",
-        "projectPath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj",
+        "projectPath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/DotNetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj",
         "packagesPath": "/Users/elkarmiamine/.nuget/packages/",
-        "outputPath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/obj/",
+        "outputPath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/DotNetProject_LocationVoiture/Location-voiture-front-web/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/elkarmiamine/.nuget/NuGet/NuGet.Config"
@@ -51,10 +51,6 @@
             "HttpClientFactory": {
               "target": "Package",
               "version": "[1.0.0, )"
-            },
-            "System.Text.Json": {
-              "target": "Package",
-              "version": "[9.0.0, )"
             }
           },
           "imports": [

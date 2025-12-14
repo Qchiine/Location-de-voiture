@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "melrSMI7e+I=",
+  "dgSpecHash": "k96bLgGe7cw=",
   "success": true,
-  "projectFilePath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-back/LocationVoituresAPI/LocationVoituresAPI.csproj",
+  "projectFilePath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/DotNetProject_LocationVoiture/Location-voiture-back/LocationVoituresAPI/LocationVoituresAPI.csproj",
   "expectedPackageFiles": [
     "/Users/elkarmiamine/.nuget/packages/bcrypt.net-next/4.0.3/bcrypt.net-next.4.0.3.nupkg.sha512",
     "/Users/elkarmiamine/.nuget/packages/bouncycastle.cryptography/2.4.0/bouncycastle.cryptography.2.4.0.nupkg.sha512",
@@ -46,9 +46,9 @@
     "/Users/elkarmiamine/.nuget/packages/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg.sha512",
     "/Users/elkarmiamine/.nuget/packages/pomelo.entityframeworkcore.mysql/9.0.0/pomelo.entityframeworkcore.mysql.9.0.0.nupkg.sha512",
     "/Users/elkarmiamine/.nuget/packages/qrcoder/1.6.0/qrcoder.1.6.0.nupkg.sha512",
-    "/Users/elkarmiamine/.nuget/packages/skiasharp/2.88.3/skiasharp.2.88.3.nupkg.sha512",
-    "/Users/elkarmiamine/.nuget/packages/skiasharp.nativeassets.macos/2.88.3/skiasharp.nativeassets.macos.2.88.3.nupkg.sha512",
-    "/Users/elkarmiamine/.nuget/packages/skiasharp.nativeassets.win32/2.88.3/skiasharp.nativeassets.win32.2.88.3.nupkg.sha512",
+    "/Users/elkarmiamine/.nuget/packages/skiasharp/2.88.8/skiasharp.2.88.8.nupkg.sha512",
+    "/Users/elkarmiamine/.nuget/packages/skiasharp.nativeassets.macos/2.88.8/skiasharp.nativeassets.macos.2.88.8.nupkg.sha512",
+    "/Users/elkarmiamine/.nuget/packages/skiasharp.nativeassets.win32/2.88.8/skiasharp.nativeassets.win32.2.88.8.nupkg.sha512",
     "/Users/elkarmiamine/.nuget/packages/swashbuckle.aspnetcore/7.2.0/swashbuckle.aspnetcore.7.2.0.nupkg.sha512",
     "/Users/elkarmiamine/.nuget/packages/swashbuckle.aspnetcore.swagger/7.2.0/swashbuckle.aspnetcore.swagger.7.2.0.nupkg.sha512",
     "/Users/elkarmiamine/.nuget/packages/swashbuckle.aspnetcore.swaggergen/7.2.0/swashbuckle.aspnetcore.swaggergen.7.2.0.nupkg.sha512",
@@ -66,18 +66,5 @@
     "/Users/elkarmiamine/.nuget/packages/system.reflection.typeextensions/4.7.0/system.reflection.typeextensions.4.7.0.nupkg.sha512",
     "/Users/elkarmiamine/.nuget/packages/system.security.cryptography.pkcs/8.0.1/system.security.cryptography.pkcs.8.0.1.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "Package 'SkiaSharp' 2.88.3 has a known high severity vulnerability, https://github.com/advisories/GHSA-j7hp-h8jx-5ppr",
-      "projectPath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-back/LocationVoituresAPI/LocationVoituresAPI.csproj",
-      "warningLevel": 1,
-      "filePath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-back/LocationVoituresAPI/LocationVoituresAPI.csproj",
-      "libraryId": "SkiaSharp",
-      "targetGraphs": [
-        "net10.0"
-      ]
-    }
-  ]
+  "logs": []
 }

@@ -1,26 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "EZIO+AkRNnA=",
+  "dgSpecHash": "HHurPE1kNfw=",
   "success": true,
-  "projectFilePath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj",
+  "projectFilePath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/DotNetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj",
   "expectedPackageFiles": [
     "/Users/elkarmiamine/.nuget/packages/automapper/12.0.1/automapper.12.0.1.nupkg.sha512",
     "/Users/elkarmiamine/.nuget/packages/automapper.extensions.microsoft.dependencyinjection/12.0.1/automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",
-    "/Users/elkarmiamine/.nuget/packages/httpclientfactory/1.0.0/httpclientfactory.1.0.0.nupkg.sha512",
-    "/Users/elkarmiamine/.nuget/packages/system.text.json/9.0.0/system.text.json.9.0.0.nupkg.sha512"
+    "/Users/elkarmiamine/.nuget/packages/httpclientfactory/1.0.0/httpclientfactory.1.0.0.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1510",
-      "level": "Warning",
-      "message": "PackageReference System.Text.Json will not be pruned. Consider removing this package from your dependencies, as it is likely unnecessary.",
-      "projectPath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj",
-      "warningLevel": 1,
-      "filePath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/.NetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj",
-      "libraryId": "System.Text.Json",
-      "targetGraphs": [
-        "net10.0"
-      ]
-    }
-  ]
+  "logs": []
 }

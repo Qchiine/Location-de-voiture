@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Location-voiture-front-web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+76c9665ab882ad1f2027ffb7d17d78206a70b724")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3228334b9cfd4bca249c14ae4721b85f8e983ac2")]
 [assembly: System.Reflection.AssemblyProductAttribute("Location-voiture-front-web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Location-voiture-front-web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
