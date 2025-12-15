@@ -8,9 +8,9 @@
       <dSYMSourcePathExists>false</dSYMSourcePathExists>
       <NoSymbolStrip>true</NoSymbolStrip>
       <dSYMInfoPlistRelativePath>LocationVoitureFrontMaui.app.dSYM\Contents\Info.plist</dSYMInfoPlistRelativePath>
-      <SymbolFile>/Users/m3/Documents/Projects/c#.net/Location-voiture-front-desc/app/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/mtouch-symbols.list</SymbolFile>
+      <SymbolFile>/Volumes/Mon Disque Externe/Amine/Project/DotNet/DotNetProject_LocationVoiture/Location-voiture-front-desc/app/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/mtouch-symbols.list</SymbolFile>
       <DSymName>LocationVoitureFrontMaui.app.dSYM</DSymName>
-      <SourceProjectPath>/Users/m3/Documents/Projects/c#.net/Location-voiture-front-desc/app</SourceProjectPath>
+      <SourceProjectPath>/Volumes/Mon Disque Externe/Amine/Project/DotNet/DotNetProject_LocationVoiture/Location-voiture-front-desc/app</SourceProjectPath>
       <IsXPCService></IsXPCService>
     </_PostProcessingItem>
   </ItemGroup>

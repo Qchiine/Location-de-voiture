@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <!-- Limite aux builds Mac Catalyst pour eviter les workloads Android/iOS -->
-    <TargetFrameworks>net10.0-maccatalyst</TargetFrameworks>
+    <TargetFramework>net10.0-maccatalyst</TargetFramework>
     <OutputType>Exe</OutputType>
     <UseMaui>true</UseMaui>
     <SingleProject>true</SingleProject>
@@ -14,12 +14,15 @@
     <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
     <!-- Enable MAUI implicit startup -->
     <EnableDefaultMauiItems>true</EnableDefaultMauiItems>
+    <!-- Ignorer les vérifications strictes de version Xcode -->
+    <AllowNewerXcodeVersion>true</AllowNewerXcodeVersion>
+    <IgnoreXcodeVersionCheck>true</IgnoreXcodeVersionCheck>
   </PropertyGroup>
 
   <ItemGroup>
     <MauiXaml Update="App.xaml" Generator="MSBuild:Compile" />
     <MauiXaml Update="MainPage.xaml" Generator="MSBuild:Compile" />
-    <None Include="Resources\Raw\appsettings.Development.json" CopyToOutputDirectory="PreserveNewest" />
+    <Raw Include="Resources\Raw\appsettings.Development.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- Ajout explicite des packages MAUI (MA002) -->

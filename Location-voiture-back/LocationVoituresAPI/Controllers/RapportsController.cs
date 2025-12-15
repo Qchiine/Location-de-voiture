@@ -235,14 +235,14 @@ public class RapportsController : ControllerBase
             Entretiens = entretiens.Select(e => new
             {
                 e.Id,
-                Vehicule = $"{e.Vehicule.Marque} {e.Vehicule.Modele} - {e.Vehicule.Immatriculation}",
+                Vehicule = e.Vehicule != null ? $"{e.Vehicule.Marque} {e.Vehicule.Modele} - {e.Vehicule.Immatriculation}" : "N/A",
                 e.DateEntretien,
                 e.TypeEntretien,
                 e.Description,
                 e.Cout,
                 e.EstUrgent,
                 e.Statut,
-                Employe = e.Employe != null ? $"{e.Employe.Utilisateur.Prenom} {e.Employe.Utilisateur.Nom}" : "Non assigné"
+                Employe = e.Employe?.Utilisateur != null ? $"{e.Employe.Utilisateur.Prenom} {e.Employe.Utilisateur.Nom}" : "Non assigné"
             })
         });
 

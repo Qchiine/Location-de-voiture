@@ -22,7 +22,7 @@ Ldebug_info_begin:
 	.short 2
 	.long 0
 	.byte 8,1
-	.asciz "Mono AOT Compiler 10.0.0.0 (10.0.25.52411 @Commit: b0f34d51fccc69fd334253924abd8d6853fad7aa)"
+	.asciz "Mono AOT Compiler 10.0.1.0 (10.0.125.57005 @Commit: fad253f51b461736dfd3cd9c15977bb7493becef)"
 	.asciz "System.Private.CoreLib.dll"
 	.asciz ""
 
@@ -50422,7 +50422,7 @@ runtime_version:
 .section __TEXT, __const
 	.align 2
 assembly_guid:
-	.asciz "114185AC-64B2-4552-A98F-C5F9312C9462"
+	.asciz "D6224BBC-80D5-4652-8677-64C42FAFD969"
 .section __TEXT, __const
 	.align 2
 assembly_name:
@@ -50519,7 +50519,7 @@ _mono_aot_file_info:
 	.long 0,0,0,297,297,297,297,297
 	.long 297,0,0,0,0,0,0,24
 	.long 24,60,24,0,24
-	.byte 188,42,28,1,43,203,156,159,133,168,116,125,97,212,236,86
+	.byte 161,158,153,156,193,222,26,216,29,137,224,70,119,77,244,104
 	.globl _mono_aot_module_System_Private_CoreLib_info
 	.align 3
 _mono_aot_module_System_Private_CoreLib_info:

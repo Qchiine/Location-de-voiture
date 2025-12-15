@@ -4,7 +4,7 @@
     <_CodesignBundle Include="LocationVoitureFrontMaui.app">
       <EnableCodeSigning>true</EnableCodeSigning>
       <CodesignSigningKey>-</CodesignSigningKey>
-      <CodesignEntitlements>/Users/m3/Documents/Projects/c#.net/Location-voiture-front-desc/app/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/Entitlements.xcent</CodesignEntitlements>
+      <CodesignEntitlements>/Volumes/Mon Disque Externe/Amine/Project/DotNet/DotNetProject_LocationVoiture/Location-voiture-front-desc/app/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/Entitlements.xcent</CodesignEntitlements>
       <CodesignUseSecureTimestamp></CodesignUseSecureTimestamp>
       <CodesignAllocate>/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/codesign_allocate</CodesignAllocate>
       <CodesignExtraArgs></CodesignExtraArgs>
@@ -12,7 +12,7 @@
       <CodesignDisableTimestamp>true</CodesignDisableTimestamp>
       <CodesignKeychain></CodesignKeychain>
       <CodesignUseHardenedRuntime></CodesignUseHardenedRuntime>
-      <SourceProjectPath>/Users/m3/Documents/Projects/c#.net/Location-voiture-front-desc/app</SourceProjectPath>
+      <SourceProjectPath>/Volumes/Mon Disque Externe/Amine/Project/DotNet/DotNetProject_LocationVoiture/Location-voiture-front-desc/app</SourceProjectPath>
     </_CodesignBundle>
   </ItemGroup>
 </Project>
