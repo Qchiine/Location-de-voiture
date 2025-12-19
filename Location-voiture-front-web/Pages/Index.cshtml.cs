@@ -24,25 +24,30 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync()
     {
-        var user = _authService.GetCurrentUser();
-        
-        // If user is not authenticated, don't load vehicles
-        if (user == null)
+        // Charger les véhicules même si l'utilisateur n'est pas authentifié
+        // La page d'accueil doit afficher les véhicules disponibles
+        try
         {
-            return;
+            var response = await _vehiculeService.GetAllVehicuelsAsync();
+            if (response.Success && response.Data != null)
+            {
+                // Filtrer pour n'afficher que les véhicules disponibles
+                Vehicules = response.Data.Where(v => v.EstDisponible).ToList();
+            }
+            else
+            {
+                Message = response.Message ?? "Erreur lors du chargement des véhicules";
+                IsError = true;
+                _logger.LogWarning($"Error loading vehicles: {response.Message}");
+                Vehicules = new List<VehiculeDTO>(); // Initialiser pour éviter null
+            }
         }
-
-        // Token is automatically injected by AuthorizationHeaderHandler middleware
-        var response = await _vehiculeService.GetAllVehicuelsAsync();
-        if (response.Success)
+        catch (Exception ex)
         {
-            Vehicules = response.Data;
-        }
-        else
-        {
-            Message = response.Message ?? "Erreur lors du chargement des véhicules";
+            Message = "Erreur lors du chargement des véhicules";
             IsError = true;
-            _logger.LogWarning($"Error loading vehicles: {response.Message}");
+            _logger.LogError(ex, "Exception lors du chargement des véhicules");
+            Vehicules = new List<VehiculeDTO>(); // Initialiser pour éviter null
         }
     }
 }

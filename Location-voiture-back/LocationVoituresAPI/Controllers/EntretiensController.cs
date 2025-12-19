@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using LocationVoituresAPI.Data;
 using LocationVoituresAPI.Models;
 using LocationVoituresAPI.Services;
+using LocationVoituresAPI.DTOs;
 
 namespace LocationVoituresAPI.Controllers;
 
@@ -63,8 +64,64 @@ public class EntretiensController : ControllerBase
 
     [HttpPost]
     [Authorize(Roles = "ADMINISTRATEUR,EMPLOYE")]
-    public async Task<ActionResult<Entretien>> CreateEntretien([FromBody] Entretien entretien)
+    public async Task<ActionResult<Entretien>> CreateEntretien([FromBody] CreateEntretienDto dto)
     {
+        // Vérifier la validation du modèle
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        // Déterminer VehiculeId depuis VehiculeId ou VehiculeImmatriculation
+        int vehiculeId = 0;
+
+        if (dto.VehiculeId.HasValue && dto.VehiculeId.Value > 0)
+        {
+            vehiculeId = dto.VehiculeId.Value;
+        }
+        else if (!string.IsNullOrWhiteSpace(dto.VehiculeImmatriculation))
+        {
+            // Utiliser ToLower() pour la comparaison insensible à la casse (traduisible en SQL)
+            var vehicule = await _context.Vehicules
+                .FirstOrDefaultAsync(v => v.Immatriculation.ToLower() == dto.VehiculeImmatriculation.ToLower());
+            
+            if (vehicule == null)
+            {
+                ModelState.AddModelError("Vehicule", $"Aucun véhicule trouvé avec l'immatriculation '{dto.VehiculeImmatriculation}'.");
+                return BadRequest(ModelState);
+            }
+            
+            vehiculeId = vehicule.Id;
+        }
+        else
+        {
+            ModelState.AddModelError("Vehicule", "Le champ Véhicule (ID ou Immatriculation) est requis.");
+            return BadRequest(ModelState);
+        }
+
+        // Vérifier que le véhicule existe
+        var vehiculeExists = await _context.Vehicules.AnyAsync(v => v.Id == vehiculeId);
+        if (!vehiculeExists)
+        {
+            ModelState.AddModelError("Vehicule", "Le véhicule spécifié n'existe pas.");
+            return BadRequest(ModelState);
+        }
+
+        // Créer l'entretien
+        var entretien = new Entretien
+        {
+            DateEntretien = dto.DateEntretien,
+            TypeEntretien = dto.TypeEntretien,
+            Description = dto.Description,
+            Cout = dto.Cout,
+            ProchainEntretien = dto.ProchainEntretien,
+            EstUrgent = dto.EstUrgent,
+            Statut = dto.Statut,
+            VehiculeId = vehiculeId,
+            EmployeId = dto.EmployeId,
+            DateCreation = DateTime.Now
+        };
+
         _context.Entretiens.Add(entretien);
         await _context.SaveChangesAsync();
 
@@ -94,12 +151,62 @@ public class EntretiensController : ControllerBase
 
     [HttpPut("{id}")]
     [Authorize(Roles = "ADMINISTRATEUR,EMPLOYE")]
-    public async Task<IActionResult> UpdateEntretien(int id, [FromBody] Entretien entretien)
+    public async Task<IActionResult> UpdateEntretien(int id, [FromBody] UpdateEntretienDto dto)
     {
-        if (id != entretien.Id)
+        if (id != dto.Id)
             return BadRequest();
 
-        _context.Entry(entretien).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
+        // Vérifier que l'entretien existe
+        var existingEntretien = await _context.Entretiens.FindAsync(id);
+        if (existingEntretien == null)
+            return NotFound();
+
+        // Déterminer VehiculeId depuis VehiculeId ou VehiculeImmatriculation
+        int vehiculeId = 0;
+
+        if (dto.VehiculeId.HasValue && dto.VehiculeId.Value > 0)
+        {
+            vehiculeId = dto.VehiculeId.Value;
+        }
+        else if (!string.IsNullOrWhiteSpace(dto.VehiculeImmatriculation))
+        {
+            // Utiliser ToLower() pour la comparaison insensible à la casse (traduisible en SQL)
+            var vehicule = await _context.Vehicules
+                .FirstOrDefaultAsync(v => v.Immatriculation.ToLower() == dto.VehiculeImmatriculation.ToLower());
+            
+            if (vehicule == null)
+            {
+                ModelState.AddModelError("Vehicule", $"Aucun véhicule trouvé avec l'immatriculation '{dto.VehiculeImmatriculation}'.");
+                return BadRequest(ModelState);
+            }
+            
+            vehiculeId = vehicule.Id;
+        }
+        else
+        {
+            ModelState.AddModelError("Vehicule", "Le champ Véhicule (ID ou Immatriculation) est requis.");
+            return BadRequest(ModelState);
+        }
+
+        // Vérifier que le véhicule existe
+        var vehiculeExists = await _context.Vehicules.AnyAsync(v => v.Id == vehiculeId);
+        if (!vehiculeExists)
+        {
+            ModelState.AddModelError("Vehicule", "Le véhicule spécifié n'existe pas.");
+            return BadRequest(ModelState);
+        }
+
+        // Mettre à jour les propriétés une par une (plus sûr que EntityState.Modified)
+        existingEntretien.DateEntretien = dto.DateEntretien;
+        existingEntretien.TypeEntretien = dto.TypeEntretien;
+        existingEntretien.Description = dto.Description;
+        existingEntretien.Cout = dto.Cout;
+        existingEntretien.ProchainEntretien = dto.ProchainEntretien;
+        existingEntretien.EstUrgent = dto.EstUrgent;
+        existingEntretien.Statut = dto.Statut;
+        existingEntretien.VehiculeId = vehiculeId;
+        existingEntretien.EmployeId = dto.EmployeId;
+        // DateCreation n'est pas modifiée (conservée)
 
         try
         {

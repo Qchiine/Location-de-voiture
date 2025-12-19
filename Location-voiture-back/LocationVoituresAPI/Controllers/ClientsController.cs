@@ -234,6 +234,116 @@ public class ClientsController : ControllerBase
         });
     }
 
+    /// <summary>
+    /// Mettre à jour un client par ID (Admin seulement)
+    /// </summary>
+    [HttpPut("{id}")]
+    [Authorize(Roles = "ADMINISTRATEUR")]
+    public async Task<IActionResult> UpdateClient(int id, [FromBody] UpdateClientProfileDto dto)
+    {
+        var client = await _context.Clients
+            .Include(c => c.Utilisateur)
+            .FirstOrDefaultAsync(c => c.Id == id);
+
+        if (client == null)
+        {
+            return NotFound("Client non trouvé");
+        }
+
+        // Mettre à jour les données du client
+        if (!string.IsNullOrEmpty(dto.Telephone))
+            client.Telephone = dto.Telephone;
+
+        if (!string.IsNullOrEmpty(dto.Adresse))
+            client.Adresse = dto.Adresse;
+
+        if (!string.IsNullOrEmpty(dto.NumeroPermis))
+            client.NumeroPermis = dto.NumeroPermis;
+
+        // Mettre à jour les données de l'utilisateur
+        if (client.Utilisateur != null)
+        {
+            if (!string.IsNullOrEmpty(dto.Nom))
+                client.Utilisateur.Nom = dto.Nom;
+
+            if (!string.IsNullOrEmpty(dto.Prenom))
+                client.Utilisateur.Prenom = dto.Prenom;
+        }
+
+        try
+        {
+            await _context.SaveChangesAsync();
+            
+            // Retourner le profil mis à jour
+            var profileDto = new ClientProfileDto
+            {
+                Id = client.Id,
+                Nom = client.Utilisateur?.Nom ?? "",
+                Prenom = client.Utilisateur?.Prenom ?? "",
+                Email = client.Utilisateur?.Email ?? "",
+                Telephone = client.Telephone,
+                Adresse = client.Adresse,
+                NumeroPermis = client.NumeroPermis,
+                DateInscription = client.DateInscription,
+                Locations = new List<LocationDetailDto>()
+            };
+            
+            return Ok(profileDto);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Erreur lors de la mise à jour du client {ClientId}", id);
+            return StatusCode(500, "Erreur lors de la mise à jour du client");
+        }
+    }
+
+    /// <summary>
+    /// Supprimer un client (Admin seulement)
+    /// </summary>
+    [HttpDelete("{id}")]
+    [Authorize(Roles = "ADMINISTRATEUR")]
+    public async Task<IActionResult> DeleteClient(int id)
+    {
+        var client = await _context.Clients
+            .Include(c => c.Utilisateur)
+            .Include(c => c.Locations)
+            .FirstOrDefaultAsync(c => c.Id == id);
+
+        if (client == null)
+        {
+            return NotFound("Client non trouvé");
+        }
+
+        // Vérifier si le client a des locations actives
+        var hasActiveLocations = client.Locations?.Any(l => 
+            l.Statut == StatutLocation.EN_ATTENTE || 
+            l.Statut == StatutLocation.CONFIRMEE) ?? false;
+
+        if (hasActiveLocations)
+        {
+            return BadRequest("Impossible de supprimer un client avec des locations actives");
+        }
+
+        try
+        {
+            // Supprimer l'utilisateur associé (cascade)
+            if (client.Utilisateur != null)
+            {
+                _context.Utilisateurs.Remove(client.Utilisateur);
+            }
+            
+            _context.Clients.Remove(client);
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Erreur lors de la suppression du client {ClientId}", id);
+            return StatusCode(500, "Erreur lors de la suppression du client");
+        }
+    }
+
     // DTO Mapping Helper
     private ClientProfileDto MapToDto(Client client)
     {

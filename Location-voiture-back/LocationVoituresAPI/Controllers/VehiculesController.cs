@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using LocationVoituresAPI.Data;
 using LocationVoituresAPI.Models;
 using LocationVoituresAPI.Services;
+using LocationVoituresAPI.DTOs;
 
 namespace LocationVoituresAPI.Controllers;
 
@@ -13,26 +14,31 @@ namespace LocationVoituresAPI.Controllers;
 public class VehiculesController : ControllerBase
 {
     private readonly ApplicationDbContext _context;
-    private readonly ICloudinaryService _cloudinaryService;
+    private readonly IImageStorageService _imageStorageService;
 
-    public VehiculesController(ApplicationDbContext context, ICloudinaryService cloudinaryService)
+    public VehiculesController(ApplicationDbContext context, IImageStorageService imageStorageService)
     {
         _context = context;
-        _cloudinaryService = cloudinaryService;
+        _imageStorageService = imageStorageService;
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Vehicule>>> GetVehicules()
+    [AllowAnonymous] // Permettre l'accès sans authentification pour la page d'accueil
+    public async Task<ActionResult<IEnumerable<VehiculeDTO>>> GetVehicules()
     {
         var vehicules = await _context.Vehicules
             .Include(v => v.TypeVehicule)
             .ToListAsync();
 
-        return Ok(vehicules);
+        // Convertir en DTO pour gérer correctement ImagesUrls
+        var vehiculesDTO = vehicules.Select(v => VehiculeDTO.FromEntity(v)).ToList();
+
+        return Ok(vehiculesDTO);
     }
 
     [HttpGet("disponibles")]
-    public async Task<ActionResult<IEnumerable<Vehicule>>> GetVehiculesDisponibles(
+    [AllowAnonymous] // Permettre l'accès sans authentification
+    public async Task<ActionResult<IEnumerable<VehiculeDTO>>> GetVehiculesDisponibles(
         [FromQuery] DateTime? dateDebut = null,
         [FromQuery] DateTime? dateFin = null)
     {
@@ -46,11 +52,16 @@ public class VehiculesController : ControllerBase
         }
 
         var vehicules = await query.ToListAsync();
-        return Ok(vehicules);
+        
+        // Convertir en DTO pour gérer correctement ImagesUrls
+        var vehiculesDTO = vehicules.Select(v => VehiculeDTO.FromEntity(v)).ToList();
+        
+        return Ok(vehiculesDTO);
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<Vehicule>> GetVehicule(int id)
+    [AllowAnonymous] // Permettre l'accès sans authentification pour voir les détails
+    public async Task<ActionResult<VehiculeDTO>> GetVehicule(int id)
     {
         var vehicule = await _context.Vehicules
             .Include(v => v.TypeVehicule)
@@ -59,22 +70,35 @@ public class VehiculesController : ControllerBase
         if (vehicule == null)
             return NotFound();
 
-        return Ok(vehicule);
+        // Convertir en DTO pour gérer correctement ImagesUrls
+        var vehiculeDTO = VehiculeDTO.FromEntity(vehicule);
+
+        return Ok(vehiculeDTO);
     }
 
     [HttpPost]
     [Authorize(Roles = "ADMINISTRATEUR,EMPLOYE")]
-    public async Task<ActionResult<Vehicule>> CreateVehicule([FromBody] Vehicule vehicule)
+    public async Task<ActionResult<VehiculeDTO>> CreateVehicule([FromBody] Vehicule vehicule)
     {
+        // Convertir ImagesUrls si c'est une List<string>
+        if (vehicule.ImagesUrls == null)
+        {
+            vehicule.ImagesUrls = "[]";
+        }
+        
         _context.Vehicules.Add(vehicule);
         await _context.SaveChangesAsync();
-
-        return CreatedAtAction(nameof(GetVehicule), new { id = vehicule.Id }, vehicule);
+        
+        // Recharger avec les relations
+        await _context.Entry(vehicule).Reference(v => v.TypeVehicule).LoadAsync();
+        
+        var vehiculeDTO = VehiculeDTO.FromEntity(vehicule);
+        return CreatedAtAction(nameof(GetVehicule), new { id = vehicule.Id }, vehiculeDTO);
     }
 
     [HttpPut("{id}")]
     [Authorize(Roles = "ADMINISTRATEUR,EMPLOYE")]
-    public async Task<IActionResult> UpdateVehicule(int id, [FromBody] Vehicule vehicule)
+    public async Task<ActionResult<VehiculeDTO>> UpdateVehicule(int id, [FromBody] Vehicule vehicule)
     {
         if (id != vehicule.Id)
             return BadRequest();
@@ -92,7 +116,11 @@ public class VehiculesController : ControllerBase
             throw;
         }
 
-        return NoContent();
+        // Recharger avec les relations
+        await _context.Entry(vehicule).Reference(v => v.TypeVehicule).LoadAsync();
+        
+        var vehiculeDTO = VehiculeDTO.FromEntity(vehicule);
+        return Ok(vehiculeDTO);
     }
 
     [HttpDelete("{id}")]
@@ -124,13 +152,27 @@ public class VehiculesController : ControllerBase
         {
             if (file.Length > 0)
             {
-                var stream = file.OpenReadStream();
-                var url = await _cloudinaryService.UploadImageAsync(stream, file.FileName);
-                urls.Add(url);
-
-                if (string.IsNullOrEmpty(vehicule.ImagePrincipaleUrl))
+                try
                 {
-                    vehicule.ImagePrincipaleUrl = url;
+                    // Utiliser using pour s'assurer que le stream est correctement géré
+                    using var stream = file.OpenReadStream();
+                    var url = await _imageStorageService.UploadImageAsync(stream, file.FileName);
+                    
+                    if (!string.IsNullOrEmpty(url))
+                    {
+                        urls.Add(url);
+
+                        if (string.IsNullOrEmpty(vehicule.ImagePrincipaleUrl))
+                        {
+                            vehicule.ImagePrincipaleUrl = url;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Logger l'erreur mais continuer avec les autres fichiers
+                    System.Diagnostics.Debug.WriteLine($"Erreur upload fichier {file.FileName}: {ex.Message}");
+                    throw; // Re-lancer pour que le client soit informé
                 }
             }
         }
@@ -142,14 +184,17 @@ public class VehiculesController : ControllerBase
     }
 
     [HttpGet("type/{typeId}")]
-    public async Task<ActionResult<IEnumerable<Vehicule>>> GetVehiculesByType(int typeId)
+    public async Task<ActionResult<IEnumerable<VehiculeDTO>>> GetVehiculesByType(int typeId)
     {
         var vehicules = await _context.Vehicules
             .Include(v => v.TypeVehicule)
             .Where(v => v.TypeVehiculeId == typeId)
             .ToListAsync();
 
-        return Ok(vehicules);
+        // Convertir en DTO pour gérer correctement ImagesUrls
+        var vehiculesDTO = vehicules.Select(v => VehiculeDTO.FromEntity(v)).ToList();
+
+        return Ok(vehiculesDTO);
     }
 
     [HttpGet("statistiques")]

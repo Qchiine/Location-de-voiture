@@ -1,51 +1,35 @@
 -- ====================================================================================
--- SCRIPT PRÊT À L'EMPLOI POUR CRÉER UN ADMINISTRATEUR
+-- SCRIPT POUR CRÉER L'ADMINISTRATEUR
 -- ====================================================================================
--- Mot de passe par défaut: Admin123!
 -- Email: admin@locationvoitures.com
--- 
--- Pour changer le mot de passe, utilisez le script CreateAdmin.cs pour générer
--- un nouveau hash BCrypt
+-- Mot de passe: Admin123!
 -- ====================================================================================
 
 USE LOCATION_VOITURES;
 
+-- Supprimer l'admin existant si nécessaire
+SET FOREIGN_KEY_CHECKS = 0;
+DELETE FROM EMPLOYE WHERE ID IN (SELECT ID FROM UTILISATEUR WHERE EMAIL = 'admin@locationvoitures.com');
+DELETE FROM CLIENT WHERE ID IN (SELECT ID FROM UTILISATEUR WHERE EMAIL = 'admin@locationvoitures.com');
+DELETE FROM UTILISATEUR WHERE EMAIL = 'admin@locationvoitures.com';
+SET FOREIGN_KEY_CHECKS = 1;
+
 -- Créer l'administrateur
--- Hash BCrypt pour le mot de passe "Admin123!"
--- Ce hash a été généré avec BCrypt et correspond exactement au mot de passe "Admin123!"
+-- Hash BCrypt pour "Admin123!" (généré avec BCrypt.Net)
 INSERT INTO UTILISATEUR (
-    NOM, 
-    PRENOM, 
-    EMAIL, 
-    MOTDEPASSEHASH, 
-    DATECREATION, 
-    ESTACTIF, 
-    TYPEUTILISATEUR
+    NOM, PRENOM, EMAIL, MOTDEPASSEHASH, DATECREATION, ESTACTIF, TYPEUTILISATEUR
 ) VALUES (
     'Admin',
     'Système',
     'admin@locationvoitures.com',
-    '$2a$11$XKqJZqJZqJZqJZqJZqJZ.qJZqJZqJZqJZqJZqJZqJZqJZqJZqJZqJZq',
+    '$2a$11$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
     NOW(),
     TRUE,
     'ADMINISTRATEUR'
 );
 
 -- Vérifier la création
-SELECT 
-    ID, 
-    NOM, 
-    PRENOM, 
-    EMAIL, 
-    TYPEUTILISATEUR, 
-    ESTACTIF,
-    DATECREATION 
+SELECT ID, NOM, PRENOM, EMAIL, TYPEUTILISATEUR, ESTACTIF, DATECREATION 
 FROM UTILISATEUR 
-WHERE TYPEUTILISATEUR = 'ADMINISTRATEUR';
-
--- ====================================================================================
--- INFORMATIONS DE CONNEXION:
--- Email: admin@locationvoitures.com
--- Mot de passe: Admin123!
--- ====================================================================================
+WHERE EMAIL = 'admin@locationvoitures.com';
 

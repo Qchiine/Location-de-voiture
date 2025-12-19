@@ -17,22 +17,22 @@ public class LocationsController : ControllerBase
     private readonly ApplicationDbContext _context;
     private readonly IPDFService _pdfService;
     private readonly IEmailService _emailService;
-    private readonly ICloudinaryService _cloudinaryService;
+    private readonly IImageStorageService _imageStorageService;
 
     public LocationsController(
         ApplicationDbContext context,
         IPDFService pdfService,
         IEmailService emailService,
-        ICloudinaryService cloudinaryService)
+        IImageStorageService imageStorageService)
     {
         _context = context;
         _pdfService = pdfService;
         _emailService = emailService;
-        _cloudinaryService = cloudinaryService;
+        _imageStorageService = imageStorageService;
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Location>>> GetLocations()
+    public async Task<ActionResult<IEnumerable<LocationDTO>>> GetLocations()
     {
         var locations = await _context.Locations
             .Include(l => l.Client)
@@ -44,11 +44,14 @@ public class LocationsController : ControllerBase
             .Include(l => l.Paiements)
             .ToListAsync();
 
-        return Ok(locations);
+        // Convertir en DTO pour gérer correctement ImagesUrls
+        var locationsDTO = locations.Select(l => LocationDTO.FromEntity(l)).ToList();
+        
+        return Ok(locationsDTO);
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<Location>> GetLocation(int id)
+    public async Task<ActionResult<LocationDTO>> GetLocation(int id)
     {
         var location = await _context.Locations
             .Include(l => l.Client)
@@ -63,11 +66,14 @@ public class LocationsController : ControllerBase
         if (location == null)
             return NotFound();
 
-        return Ok(location);
+        // Convertir en DTO pour gérer correctement ImagesUrls
+        var locationDTO = LocationDTO.FromEntity(location);
+        
+        return Ok(locationDTO);
     }
 
     [HttpPost]
-    public async Task<ActionResult<Location>> CreateLocation([FromBody] CreateLocationDto dto)
+    public async Task<ActionResult<LocationDTO>> CreateLocation([FromBody] CreateLocationDto dto)
     {
         // Valider les dates
         if (dto.DateFin <= dto.DateDebut)
@@ -177,7 +183,10 @@ public class LocationsController : ControllerBase
 
         Console.WriteLine($"[CreateLocation] Returning Location {location.Id} with QRCode: {(string.IsNullOrEmpty(location.QRCode) ? "NULL" : "OK")}");
         Console.WriteLine($"[CreateLocation] QRCode content: {location.QRCode?.Substring(0, Math.Min(100, location.QRCode?.Length ?? 0)) ?? "NULL"}");
-        return CreatedAtAction(nameof(GetLocation), new { id = location.Id }, location);
+        // Convertir en DTO pour gérer correctement ImagesUrls
+        var locationDTO = LocationDTO.FromEntity(location);
+        
+        return CreatedAtAction(nameof(GetLocation), new { id = location.Id }, locationDTO);
     }
 
     [HttpPut("{id}")]
@@ -217,9 +226,9 @@ public class LocationsController : ControllerBase
         var pdfBytes = await _pdfService.GenererFactureAsync(location);
         var fileName = $"facture_LOC_{id:D6}.pdf";
 
-        // Upload vers Cloudinary
+        // Upload vers le stockage local (utiliser UploadImageAsync pour les PDFs aussi)
         using var stream = new MemoryStream(pdfBytes);
-        var factureUrl = await _cloudinaryService.UploadPDFAsync(stream, fileName);
+        var factureUrl = await _imageStorageService.UploadImageAsync(stream, fileName);
         location.FactureUrl = factureUrl;
 
         await _context.SaveChangesAsync();
@@ -234,30 +243,67 @@ public class LocationsController : ControllerBase
         return Ok(new { FactureUrl = factureUrl });
     }
 
+    [HttpGet("{id}/telecharger-facture")]
+    public async Task<IActionResult> TelechargerFacture(int id)
+    {
+        var location = await _context.Locations
+            .Include(l => l.Client)
+                .ThenInclude(c => c.Utilisateur)
+            .Include(l => l.Vehicule)
+            .FirstOrDefaultAsync(l => l.Id == id);
+
+        if (location == null)
+            return NotFound();
+
+        var pdfBytes = await _pdfService.GenererFactureAsync(location);
+        var fileName = $"facture_LOC_{id:D6}.pdf";
+
+        // Retourner le PDF directement pour téléchargement
+        return File(pdfBytes, "application/pdf", fileName);
+    }
+
     [HttpPost("{id}/confirmer")]
     public async Task<IActionResult> ConfirmerLocation(int id)
     {
-        var location = await _context.Locations.FindAsync(id);
+        var location = await _context.Locations
+            .Include(l => l.Client).ThenInclude(c => c.Utilisateur)
+            .Include(l => l.Vehicule).ThenInclude(v => v.TypeVehicule)
+            .Include(l => l.Employe!).ThenInclude(e => e.Utilisateur)
+            .Include(l => l.Paiements)
+            .FirstOrDefaultAsync(l => l.Id == id);
+            
         if (location == null)
             return NotFound();
 
         location.Statut = StatutLocation.CONFIRMEE;
         await _context.SaveChangesAsync();
 
-        return Ok(location);
+        // Convertir en DTO pour gérer correctement ImagesUrls
+        var locationDTO = LocationDTO.FromEntity(location);
+        
+        return Ok(locationDTO);
     }
 
     [HttpPost("{id}/annuler")]
     public async Task<IActionResult> AnnulerLocation(int id)
     {
-        var location = await _context.Locations.FindAsync(id);
+        var location = await _context.Locations
+            .Include(l => l.Client).ThenInclude(c => c.Utilisateur)
+            .Include(l => l.Vehicule).ThenInclude(v => v.TypeVehicule)
+            .Include(l => l.Employe!).ThenInclude(e => e.Utilisateur)
+            .Include(l => l.Paiements)
+            .FirstOrDefaultAsync(l => l.Id == id);
+            
         if (location == null)
             return NotFound();
 
         location.Statut = StatutLocation.ANNULEE;
         await _context.SaveChangesAsync();
 
-        return Ok(location);
+        // Convertir en DTO pour gérer correctement ImagesUrls
+        var locationDTO = LocationDTO.FromEntity(location);
+        
+        return Ok(locationDTO);
     }
 
     [HttpPost("{id}/regenerer-qrcode")]
@@ -287,22 +333,22 @@ public class LocationsController : ControllerBase
             using var qrCode = new PngByteQRCode(qrData);
             var qrCodeBytes = qrCode.GetGraphic(20);
 
-            // Upload vers Cloudinary
+            // Upload vers le stockage local
             string qrCodeUrl;
             try
             {
                 using (var qrStream = new MemoryStream(qrCodeBytes))
                 {
                     var qrFileName = $"qr_code_LOC_{location.Id:D6}.png";
-                    qrCodeUrl = await _cloudinaryService.UploadImageAsync(qrStream, qrFileName);
+                    qrCodeUrl = await _imageStorageService.UploadImageAsync(qrStream, qrFileName);
                 }
             }
-            catch (Exception cloudinaryEx)
+            catch (Exception uploadEx)
             {
                 return StatusCode(500, new { 
-                    Message = "Erreur lors de l'upload vers Cloudinary",
-                    Error = cloudinaryEx.Message,
-                    InnerError = cloudinaryEx.InnerException?.Message
+                    Message = "Erreur lors de l'upload de l'image QR code",
+                    Error = uploadEx.Message,
+                    InnerError = uploadEx.InnerException?.Message
                 });
             }
 
@@ -375,7 +421,7 @@ public class LocationsController : ControllerBase
 
     [HttpGet("statut/{statut}")]
     [Authorize(Roles = "ADMINISTRATEUR,EMPLOYE")]
-    public async Task<ActionResult<IEnumerable<Location>>> GetLocationsByStatut(string statut)
+    public async Task<ActionResult<IEnumerable<LocationDTO>>> GetLocationsByStatut(string statut)
     {
         if (!Enum.TryParse<StatutLocation>(statut.ToUpper().Replace("-", "_"), out var statutEnum))
             return BadRequest("Statut invalide");
@@ -387,34 +433,45 @@ public class LocationsController : ControllerBase
             .Where(l => l.Statut == statutEnum)
             .ToListAsync();
 
-        return Ok(locations);
+        // Convertir en DTO pour gérer correctement ImagesUrls
+        var locationsDTO = locations.Select(l => LocationDTO.FromEntity(l)).ToList();
+        
+        return Ok(locationsDTO);
     }
 
     [HttpGet("client/{clientId}")]
-    public async Task<ActionResult<IEnumerable<Location>>> GetLocationsByClient(int clientId)
+    public async Task<ActionResult<IEnumerable<LocationDTO>>> GetLocationsByClient(int clientId)
     {
         var locations = await _context.Locations
+            .Include(l => l.Client).ThenInclude(c => c.Utilisateur)
             .Include(l => l.Vehicule).ThenInclude(v => v.TypeVehicule)
             .Include(l => l.Paiements)
             .Where(l => l.ClientId == clientId)
             .OrderByDescending(l => l.DateCreation)
             .ToListAsync();
 
-        return Ok(locations);
+        // Convertir en DTO pour gérer correctement ImagesUrls
+        var locationsDTO = locations.Select(l => LocationDTO.FromEntity(l)).ToList();
+        
+        return Ok(locationsDTO);
     }
 
     [HttpGet("vehicule/{vehiculeId}")]
     [Authorize(Roles = "ADMINISTRATEUR,EMPLOYE")]
-    public async Task<ActionResult<IEnumerable<Location>>> GetLocationsByVehicule(int vehiculeId)
+    public async Task<ActionResult<IEnumerable<LocationDTO>>> GetLocationsByVehicule(int vehiculeId)
     {
         var locations = await _context.Locations
             .Include(l => l.Client).ThenInclude(c => c.Utilisateur)
+            .Include(l => l.Vehicule).ThenInclude(v => v.TypeVehicule)
             .Include(l => l.Paiements)
             .Where(l => l.VehiculeId == vehiculeId)
             .OrderByDescending(l => l.DateCreation)
             .ToListAsync();
 
-        return Ok(locations);
+        // Convertir en DTO pour gérer correctement ImagesUrls
+        var locationsDTO = locations.Select(l => LocationDTO.FromEntity(l)).ToList();
+        
+        return Ok(locationsDTO);
     }
 }
 

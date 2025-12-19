@@ -1,3 +1,4 @@
+using System;
 using Location_voiture_front_web.Models;
 using Location_voiture_front_web.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -44,33 +45,40 @@ public class IndexModel : PageModel
         var user = _authService.GetCurrentUser();
         IsAdmin = user?.TypeUtilisateur == "ADMINISTRATEUR" || user?.TypeUtilisateur == "EMPLOYE";
         
-        // If user is not authenticated, don't load vehicles
-        if (user == null)
+        // Charger les véhicules même si l'utilisateur n'est pas authentifié
+        // Le catalogue doit être accessible à tous
+        try
         {
-            return;
+            var response = await _vehiculeService.GetAllVehicuelsAsync();
+            if (response.Success && response.Data != null)
+            {
+                Vehicules = response.Data;
+                
+                // Extraire les marques uniques pour le filtrage
+                Marques = (Vehicules ?? Enumerable.Empty<VehiculeDTO>())
+                    .Select(v => v.Marque ?? string.Empty)
+                    .Where(m => !string.IsNullOrWhiteSpace(m))
+                    .Distinct()
+                    .OrderBy(m => m)
+                    .ToList();
+                
+                // Appliquer les filtres
+                ApplyFilters();
+            }
+            else
+            {
+                Message = response.Message ?? "Erreur lors du chargement des véhicules";
+                IsError = true;
+                Vehicules = new List<VehiculeDTO>(); // Initialiser pour éviter null
+                VehiculesFiltered = new List<VehiculeDTO>();
+            }
         }
-
-        // Token is automatically injected by AuthorizationHeaderHandler middleware
-        var response = await _vehiculeService.GetAllVehicuelsAsync();
-        if (response.Success)
+        catch (Exception ex)
         {
-            Vehicules = response.Data;
-            
-            // Extraire les marques uniques pour le filtrage
-            Marques = (Vehicules ?? Enumerable.Empty<VehiculeDTO>())
-                .Select(v => v.Marque ?? string.Empty)
-                .Where(m => !string.IsNullOrWhiteSpace(m))
-                .Distinct()
-                .OrderBy(m => m)
-                .ToList();
-            
-            // Appliquer les filtres
-            ApplyFilters();
-        }
-        else
-        {
-            Message = response.Message ?? "Erreur lors du chargement des véhicules";
+            Message = "Erreur lors du chargement des véhicules";
             IsError = true;
+            Vehicules = new List<VehiculeDTO>(); // Initialiser pour éviter null
+            VehiculesFiltered = new List<VehiculeDTO>();
         }
     }
 

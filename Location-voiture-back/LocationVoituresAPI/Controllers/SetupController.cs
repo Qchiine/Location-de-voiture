@@ -94,6 +94,42 @@ public class SetupController : ControllerBase
     }
 
     /// <summary>
+    /// Mettre à jour le mot de passe d'un administrateur existant
+    /// POST: api/Setup/update-admin-password
+    /// </summary>
+    [HttpPost("update-admin-password")]
+    public async Task<IActionResult> UpdateAdminPassword([FromBody] UpdatePasswordRequest request)
+    {
+        try
+        {
+            var admin = await _context.Utilisateurs
+                .FirstOrDefaultAsync(u => u.Email == request.Email && u.TypeUtilisateur == TypeUtilisateur.ADMINISTRATEUR);
+
+            if (admin == null)
+            {
+                return NotFound(new { message = "Administrateur non trouvé", email = request.Email });
+            }
+
+            // Mettre à jour le mot de passe avec un nouveau hash BCrypt
+            admin.MotDePasseHash = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
+            await _context.SaveChangesAsync();
+
+            _logger.LogInformation("Mot de passe mis à jour pour l'admin: {Email}", request.Email);
+
+            return Ok(new
+            {
+                message = "Mot de passe mis à jour avec succès",
+                email = request.Email
+            });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Erreur lors de la mise à jour du mot de passe");
+            return StatusCode(500, new { message = "Erreur lors de la mise à jour du mot de passe" });
+        }
+    }
+
+    /// <summary>
     /// Créer un administrateur personnalisé
     /// POST: api/Setup/create-custom-admin
     /// </summary>
@@ -168,4 +204,10 @@ public class CreateAdminRequest
     public string Prenom { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;
+}
+
+public class UpdatePasswordRequest
+{
+    public string Email { get; set; } = string.Empty;
+    public string NewPassword { get; set; } = string.Empty;
 }

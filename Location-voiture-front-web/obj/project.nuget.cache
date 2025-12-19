@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "K2IJh6vdiEg=",
+  "dgSpecHash": "pd4B42ke/GY=",
   "success": true,
-  "projectFilePath": "/Volumes/Mon Disque Externe/Amine/Project/DotNet/DotNetProject_LocationVoiture/Location-voiture-front-web/Location-voiture-front-web.csproj",
+  "projectFilePath": "C:\\Users\\DELL\\Documents\\GitHub\\.NetProject_LocationVoiture\\Location-voiture-front-web\\Location-voiture-front-web.csproj",
   "expectedPackageFiles": [
-    "/Users/elkarmiamine/.nuget/packages/automapper/12.0.1/automapper.12.0.1.nupkg.sha512",
-    "/Users/elkarmiamine/.nuget/packages/automapper.extensions.microsoft.dependencyinjection/12.0.1/automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",
-    "/Users/elkarmiamine/.nuget/packages/httpclientfactory/1.0.0/httpclientfactory.1.0.0.nupkg.sha512"
+    "C:\\Users\\DELL\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
+    "C:\\Users\\DELL\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\12.0.1\\automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",
+    "C:\\Users\\DELL\\.nuget\\packages\\httpclientfactory\\1.0.0\\httpclientfactory.1.0.0.nupkg.sha512"
   ],
   "logs": []
 }

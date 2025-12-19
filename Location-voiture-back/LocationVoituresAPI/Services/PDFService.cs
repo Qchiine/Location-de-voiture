@@ -6,11 +6,9 @@ namespace LocationVoituresAPI.Services;
 
 public class PDFService : IPDFService
 {
-    private readonly ICloudinaryService _cloudinaryService;
-
-    public PDFService(ICloudinaryService cloudinaryService)
+    public PDFService()
     {
-        _cloudinaryService = cloudinaryService;
+        // PDFService n'a plus besoin de dépendances externes
     }
 
     public Task<byte[]> GenererFactureAsync(Location location)
