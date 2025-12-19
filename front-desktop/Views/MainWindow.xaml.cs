@@ -19,6 +19,9 @@ namespace LocationVoituresDesktop.Views
             _serviceProvider = serviceProvider;
             _authService = authService;
             
+            // Définir cette fenêtre comme MainWindow de l'application
+            Application.Current.MainWindow = this;
+            
             NavigateToDashboard();
         }
 
@@ -73,6 +76,21 @@ namespace LocationVoituresDesktop.Views
             catch (Exception ex)
             {
                 MessageBox.Show($"Erreur lors de la navigation vers Locations: {ex.Message}\n\n{ex.StackTrace}", 
+                    "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        public void NavigateToQRScanner()
+        {
+            try
+            {
+                var viewModel = _serviceProvider.GetRequiredService<QRCodeScannerViewModel>();
+                var view = new QRCodeScannerView { DataContext = viewModel };
+                ContentArea.Content = view;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erreur lors de l'ouverture du scanner QR code: {ex.Message}\n\n{ex.StackTrace}", 
                     "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }

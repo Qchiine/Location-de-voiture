@@ -10,6 +10,8 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LocationVoituresDesktop.Models;
 using LocationVoituresDesktop.Services;
+using LocationVoituresDesktop.Views;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LocationVoituresDesktop.ViewModels
 {
@@ -18,6 +20,7 @@ namespace LocationVoituresDesktop.ViewModels
         private readonly ILocationService _locationService;
         private readonly IVehiculeService _vehiculeService;
         private readonly IClientService _clientService;
+        private readonly IServiceProvider _serviceProvider;
 
         [ObservableProperty]
         private ObservableCollection<LocationModel> locations = new();
@@ -43,11 +46,12 @@ namespace LocationVoituresDesktop.ViewModels
         [ObservableProperty]
         private string filterStatut = "TOUS";
 
-        public LocationsViewModel(ILocationService locationService, IVehiculeService vehiculeService, IClientService clientService)
+        public LocationsViewModel(ILocationService locationService, IVehiculeService vehiculeService, IClientService clientService, IServiceProvider serviceProvider)
         {
             _locationService = locationService;
             _vehiculeService = vehiculeService;
             _clientService = clientService;
+            _serviceProvider = serviceProvider;
         }
 
         [RelayCommand]
@@ -314,6 +318,52 @@ namespace LocationVoituresDesktop.ViewModels
             finally
             {
                 IsLoading = false;
+            }
+        }
+
+        [RelayCommand]
+        public void OpenQRScanner()
+        {
+            try
+            {
+                ErrorMessage = string.Empty;
+                
+                // Chercher la fenêtre principale
+                MainWindow? mainWindow = null;
+                
+                // Essayer Application.Current.MainWindow
+                if (Application.Current?.MainWindow is MainWindow mw1)
+                {
+                    mainWindow = mw1;
+                }
+                // Sinon, chercher dans toutes les fenêtres
+                else if (Application.Current != null)
+                {
+                    foreach (Window window in Application.Current.Windows)
+                    {
+                        if (window is MainWindow mw2)
+                        {
+                            mainWindow = mw2;
+                            break;
+                        }
+                    }
+                }
+                
+                if (mainWindow != null)
+                {
+                    mainWindow.NavigateToQRScanner();
+                }
+                else
+                {
+                    ErrorMessage = "Impossible d'accéder à la fenêtre principale. Veuillez redémarrer l'application.";
+                    System.Diagnostics.Debug.WriteLine("Erreur: MainWindow introuvable");
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = $"Erreur lors de l'ouverture du scanner: {ex.Message}";
+                System.Diagnostics.Debug.WriteLine($"Erreur OpenQRScanner: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine($"Stack trace: {ex.StackTrace}");
             }
         }
     }

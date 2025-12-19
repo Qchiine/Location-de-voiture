@@ -61,6 +61,7 @@ namespace LocationVoituresDesktop
             services.AddSingleton<IClientService, ClientService>();
             services.AddSingleton<IEmployeService, EmployeService>();
             services.AddSingleton<IStatistiquesService, StatistiquesService>();
+            services.AddSingleton<IQRCodeScannerService, QRCodeScannerService>();
 
             // ViewModels
             services.AddTransient<LoginViewModel>();
@@ -70,6 +71,7 @@ namespace LocationVoituresDesktop
             services.AddTransient<EntretiensViewModel>();
             services.AddTransient<ClientsViewModel>();
             services.AddTransient<EmployesViewModel>();
+            services.AddTransient<QRCodeScannerViewModel>();
 
             // Windows
             services.AddTransient<LoginWindow>(sp =>

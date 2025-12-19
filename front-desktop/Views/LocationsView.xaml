@@ -77,6 +77,11 @@
                        HorizontalAlignment="Right"
                        VerticalAlignment="Bottom"
                        Margin="0,10,0,10">
+                <Button Content="📷 Scanner QR Code" 
+                       Command="{Binding OpenQRScannerCommand}"
+                       Style="{StaticResource MaterialDesignRaisedButton}"
+                       Margin="5"
+                       Background="#475569"/>
                 <Button Content="Confirmer" 
                        Command="{Binding ConfirmerLocationCommand}"
                        Style="{StaticResource MaterialDesignRaisedButton}"

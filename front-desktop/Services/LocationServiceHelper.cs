@@ -64,6 +64,7 @@ namespace LocationVoituresDesktop.Services
                 location.DateCreation = jsonObj["DateCreation"]?.Value<DateTime>() ?? jsonObj["dateCreation"]?.Value<DateTime>() ?? DateTime.Now;
 
                 // Convertir le Client (le backend utilise PascalCase)
+                // ClientDTO a directement Nom, Prenom, Email (pas imbriqués dans Utilisateur)
                 // ClientModel a Utilisateur (UserInfo) qui contient Nom, Prenom, Email
                 var clientJson = jsonObj["Client"] ?? jsonObj["client"];
                 if (clientJson != null)
@@ -78,6 +79,7 @@ namespace LocationVoituresDesktop.Services
                         Utilisateur = new UserInfo
                         {
                             Id = clientJson["Id"]?.Value<int>() ?? clientJson["id"]?.Value<int>() ?? 0,
+                            // ClientDTO a directement Nom, Prenom, Email (pas imbriqués)
                             Nom = clientJson["Nom"]?.Value<string>() ?? clientJson["nom"]?.Value<string>() ?? string.Empty,
                             Prenom = clientJson["Prenom"]?.Value<string>() ?? clientJson["prenom"]?.Value<string>() ?? string.Empty,
                             Email = clientJson["Email"]?.Value<string>() ?? clientJson["email"]?.Value<string>() ?? string.Empty
