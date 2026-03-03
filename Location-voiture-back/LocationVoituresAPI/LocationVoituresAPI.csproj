@@ -26,7 +26,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove="Scripts/CreateAdmin.cs" />
+    <Compile Remove="Scripts/**" />
   </ItemGroup>
 
 </Project>

@@ -89,31 +89,25 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\DELL\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "C:\\Users\\qchii\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\DELL\\Documents\\GitHub\\.NetProject_LocationVoiture\\Location-voiture-front-web\\Location-voiture-front-web.csproj",
+      "projectUniqueName": "C:\\Users\\qchii\\Desktop\\projets\\.NetProject_LocationVoiture\\location-voiture-front-web\\Location-voiture-front-web.csproj",
       "projectName": "Location-voiture-front-web",
-      "projectPath": "C:\\Users\\DELL\\Documents\\GitHub\\.NetProject_LocationVoiture\\Location-voiture-front-web\\Location-voiture-front-web.csproj",
-      "packagesPath": "C:\\Users\\DELL\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\DELL\\Documents\\GitHub\\.NetProject_LocationVoiture\\Location-voiture-front-web\\obj\\",
+      "projectPath": "C:\\Users\\qchii\\Desktop\\projets\\.NetProject_LocationVoiture\\location-voiture-front-web\\Location-voiture-front-web.csproj",
+      "packagesPath": "C:\\Users\\qchii\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\qchii\\Desktop\\projets\\.NetProject_LocationVoiture\\location-voiture-front-web\\obj\\",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-      ],
       "configFilePaths": [
-        "C:\\Users\\DELL\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "C:\\Users\\qchii\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {

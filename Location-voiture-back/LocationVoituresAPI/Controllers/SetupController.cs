@@ -130,6 +130,43 @@ public class SetupController : ControllerBase
     }
 
     /// <summary>
+    /// Générer un hash BCrypt pour un mot de passe (utilitaire de debug)
+    /// GET: api/Setup/generate-hash?password=Admin123!
+    /// </summary>
+    [HttpGet("generate-hash")]
+    public IActionResult GenerateHash([FromQuery] string password = "Admin123!")
+    {
+        try
+        {
+            string hash = BCrypt.Net.BCrypt.HashPassword(password);
+            bool isValid = BCrypt.Net.BCrypt.Verify(password, hash);
+            
+            return Ok(new
+            {
+                password = password,
+                hash = hash,
+                isValid = isValid,
+                sql = $@"INSERT INTO UTILISATEUR (
+    NOM, PRENOM, EMAIL, MOTDEPASSEHASH, DATECREATION, ESTACTIF, TYPEUTILISATEUR
+) VALUES (
+    'Admin',
+    'Système',
+    'admin@locationvoitures.com',
+    '{hash}',
+    NOW(),
+    TRUE,
+    'ADMINISTRATEUR'
+);"
+            });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Erreur lors de la génération du hash");
+            return StatusCode(500, new { message = "Erreur lors de la génération du hash" });
+        }
+    }
+
+    /// <summary>
     /// Créer un administrateur personnalisé
     /// POST: api/Setup/create-custom-admin
     /// </summary>

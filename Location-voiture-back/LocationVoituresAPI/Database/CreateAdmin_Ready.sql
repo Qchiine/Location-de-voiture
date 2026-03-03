@@ -22,7 +22,7 @@ INSERT INTO UTILISATEUR (
     'Admin',
     'Système',
     'admin@locationvoitures.com',
-    '$2a$11$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+    '$2a$11$YFg7hyV7BqTp0rNLmVxoxuMRgcJp50491rcx0HNZSCJv949XSSr/i',
     NOW(),
     TRUE,
     'ADMINISTRATEUR'
